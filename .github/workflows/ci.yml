@@ -1,0 +1,44 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    # Playwright WebKit does not support ubuntu-latest (26.04) yet
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install
+        run: pip install -r requirements-dev.txt
+      - name: Python tests
+        run: python -m pytest -q
+      - name: Web core tests (incl. XSS regression)
+        run: node --test tests/web/*.test.js
+      - name: Browser test (WebKit)
+        run: |
+          python -m playwright install --with-deps webkit
+          ALPHAPLANER_E2E=1 python -m pytest -q tests/e2e
+      - name: Secret scan (gitleaks)
+        run: |
+          curl -sSL https://github.com/gitleaks/gitleaks/releases/download/v8.28.0/gitleaks_8.28.0_linux_x64.tar.gz | tar xz gitleaks
+          ./gitleaks git . --no-banner --redact
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build -t alphaplaner:ci .

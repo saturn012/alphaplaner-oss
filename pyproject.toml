@@ -1,0 +1,21 @@
+[project]
+name = "alphaplaner"
+version = "0.1.0"
+description = "One plan for people and AI agents: agents take tasks, leave handoff notes and submit with evidence; a human accepts."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = ["flask>=3.0,<4", "mcp>=2.3,<3", "uvicorn>=0.30"]
+
+[project.scripts]
+alphaplan = "alphaplaner.cli:main"
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["alphaplaner"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

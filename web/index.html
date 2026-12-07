@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AlphaPlaner</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><img src="favicon.svg" alt="" width="22" height="22"> AlphaPlaner</div>
+    <nav class="tabs" aria-label="Views">
+      <button type="button" data-tab="plan" class="tab active">Plan</button>
+      <button type="button" data-tab="inbox" class="tab">Inbox <span id="inbox-count" class="count"></span></button>
+      <button type="button" data-tab="proposals" class="tab">Proposals</button>
+      <button type="button" data-tab="activity" class="tab">Activity</button>
+    </nav>
+    <div class="top-actions">
+      <button type="button" class="grok" data-action="grok-plan" id="grok-plan">Plan with Grok</button>
+      <button type="button" data-action="grok-review" id="grok-review">Weekly review</button>
+      <button type="button" data-action="new-task" id="new-task">New task</button>
+      <span id="me" class="me"></span>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="login" class="login" hidden>
+      <h1>Sign in</h1>
+      <p>Paste your API token (see <code>.env.example</code>). It is kept in this browser's localStorage, so use this only on your own machine.</p>
+      <form id="login-form" class="stack">
+        <input id="token" name="token" type="password" autocomplete="off" required placeholder="API token">
+        <div class="row"><button type="submit" class="primary">Sign in</button></div>
+      </form>
+      <p id="login-error" class="error" role="alert"></p>
+    </section>
+    <div id="toolbar" class="toolbar" hidden>
+      <label class="muted"><input type="checkbox" id="show-done"> Show done</label>
+      <span id="grok-status" class="muted"></span>
+    </div>
+    <div id="view"></div>
+  </main>
+
+  <dialog id="panel" class="panel">
+    <div class="panel-bar"><button type="button" data-action="close-panel" aria-label="Close">✕</button></div>
+    <div id="panel-body"></div>
+  </dialog>
+
+  <dialog id="ask" class="panel small">
+    <form id="ask-form" class="stack" method="dialog">
+      <h2 id="ask-title"></h2>
+      <div id="ask-fields"></div>
+      <p id="ask-error" class="error" role="alert"></p>
+      <div class="row"><button type="submit" class="primary" id="ask-ok">OK</button>
+        <button type="button" data-action="close-ask">Cancel</button></div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script src="core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

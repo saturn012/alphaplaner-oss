@@ -1,0 +1,33 @@
+# Ports are published on 127.0.0.1 only. Inside the container the server must
+# listen on 0.0.0.0 to be reachable through Docker's port mapping.
+services:
+  planner:
+    build: .
+    env_file: .env
+    environment:
+      ALPHAPLANER_HOST: 0.0.0.0
+      ALPHAPLANER_STATE_PATH: /app/data/state.json
+      ALPHAPLANER_INSECURE_NO_AUTH: "0"
+    ports:
+      - "127.0.0.1:8741:8741"
+    volumes:
+      - planner-data:/app/data
+    restart: unless-stopped
+
+  mcp:
+    build: .
+    command: ["python", "-m", "alphaplaner", "mcp"]
+    env_file: .env
+    environment:
+      ALPHAPLANER_URL: http://planner:8741
+      ALPHAPLANER_MCP_HOST: 0.0.0.0
+      # Set ALPHAPLANER_MCP_HOSTS in .env to add a public host (docs/use-with-grok.md).
+      ALPHAPLANER_MCP_HOSTS: ${ALPHAPLANER_MCP_HOSTS:-127.0.0.1:8755,localhost:8755}
+    ports:
+      - "127.0.0.1:8755:8755"
+    depends_on:
+      - planner
+    restart: unless-stopped
+
+volumes:
+  planner-data:

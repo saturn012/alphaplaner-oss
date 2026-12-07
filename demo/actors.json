@@ -1,0 +1,12 @@
+{
+  "actors": [
+    {"id": "owner", "name": "Owner", "kind": "human", "role": "owner", "token_env": "ALPHAPLANER_OWNER_TOKEN",
+     "description": "The human who owns the plan: creates, accepts, returns and closes tasks."},
+    {"id": "coder", "name": "Coding agent", "kind": "agent", "role": "agent", "token_env": "ALPHAPLANER_AGENT_TOKEN",
+     "description": "Any coding agent (CLI or MCP): takes tasks, leaves handoff notes, submits with evidence."},
+    {"id": "grok", "name": "Grok", "kind": "agent", "role": "planner", "token_env": "ALPHAPLANER_GROK_TOKEN",
+     "description": "Planning partner: reads the plan, proposes tasks and comments. Never closes or deletes."},
+    {"id": "grok-agent", "name": "Grok (agent)", "kind": "agent", "role": "agent", "token_env": "ALPHAPLANER_GROK_AGENT_TOKEN",
+     "description": "Grok connected through xAI remote MCP: takes a task, leaves a handoff note, submits with evidence. Cannot accept or close."}
+  ]
+}
