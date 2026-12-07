@@ -455,8 +455,13 @@ def _clean_item(state, settings, raw, index, local_ids):
         who = raw.get('who')
         try:
             who = _clean_who(settings, who)
-        except PlanError:
+        except PlanError as error:
+            # Keep the draft usable, but say why the assignee was dropped so
+            # the planner and the owner both see it instead of a silent null.
             who = None
+            note = f'assignee dropped: {error}'
+            item['reason'] = f"{item['reason']} ({note})" if item['reason'] else note
+            item['reason'] = item['reason'][:NOTE_LIMIT]
         item.update(project=project, title=_clean_text(raw.get('title'), TITLE_LIMIT, 'title', True),
                     description=_clean_text(raw.get('description'), TEXT_LIMIT, 'description'),
                     deadline=_clean_deadline(raw.get('deadline')), depends_on=[str(dep) for dep in depends],

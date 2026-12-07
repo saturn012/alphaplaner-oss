@@ -115,6 +115,18 @@ def test_planner_cannot_decide_own_proposal(state, settings, actors):
     assert error.value.code == 403
 
 
+def test_unknown_assignee_in_proposal_is_reported(state, settings, actors):
+    proposal = plan.create_proposal(state, settings, actors['grok'], {'items': [
+        {'action': 'create', 'project': 'ops', 'title': 'Typo in who', 'who': 'grok_agent', 'reason': 'agent task'},
+        {'action': 'create', 'project': 'ops', 'title': 'Planner as who', 'who': 'grok'},
+        {'action': 'create', 'project': 'ops', 'title': 'Valid who', 'who': 'coder'},
+    ]})
+    typo, planner, valid = proposal['items']
+    assert typo['who'] is None and typo['reason'] == 'agent task (assignee dropped: unknown actor grok_agent)'
+    assert planner['who'] is None and 'assignee dropped' in planner['reason'] and 'planner' in planner['reason']
+    assert valid['who'] == 'coder' and valid['reason'] == ''
+
+
 def test_bad_proposals_are_rejected(state, settings, actors):
     grok = actors['grok']
     for items in ([], [{'action': 'create', 'project': 'nope', 'title': 'x'}],
