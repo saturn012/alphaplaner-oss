@@ -14,9 +14,10 @@ The planner flow (Plan with Grok, weekly review, proposals) is described in the 
 [How Grok is used here](../README.md#how-grok-is-used-here). This page covers connecting Grok as an
 MCP client.
 
-**Testing status:** everything on this page was checked locally against the MCP server and with
-`--dry-run`. No request has been sent to the live xAI API from this repository. The result of a live
-run is UNKNOWN.
+**Testing status:** Grok was verified as an MCP agent through the Grok Bot app on 2026-12-07, against a
+local MCP server with the demo plan: planner and agent flows worked and forbidden calls were refused
+([grok-live-run.md](grok-live-run.md)). Option 2 was checked with `--dry-run` only: no request has been
+sent to the live xAI API from this repository, and the Grok buttons were not tested against the live API.
 
 ## Option 1: Grok on your machine (Grok CLI)
 

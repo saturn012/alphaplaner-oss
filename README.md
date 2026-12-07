@@ -27,8 +27,8 @@ git clone https://github.com/saturn012/alphaplaner-oss alphaplaner && cd alphapl
 python -m venv .venv && . .venv/bin/activate
 pip install -e .                   # installs the `alphaplan` command
 cp .env.example .env
-# put three random tokens into .env:
-for name in OWNER AGENT GROK; do
+# put four random tokens into .env (GROK_AGENT lets Grok take tasks, see docs/use-with-grok.md):
+for name in OWNER AGENT GROK GROK_AGENT; do
   sed -i.bak "s|^ALPHAPLANER_${name}_TOKEN=.*|ALPHAPLANER_${name}_TOKEN=$(python -c 'import secrets;print(secrets.token_urlsafe(32))')|" .env
 done; rm -f .env.bak
 python -m alphaplaner serve        # creates a demo plan on first start
@@ -130,12 +130,15 @@ Grok is the **planning partner**. It plans and covers the business side; other a
 The model is set by `XAI_MODEL` (default `grok-4.7`, the model shown in the xAI docs at the time of writing)
 and the base URL by `XAI_BASE_URL`. Without a key, the Grok buttons are disabled and everything else works.
 
-**Testing status: this integration has been tested against a mock only.** The tests replace the HTTP
-call, and `XAI_MOCK=1` produces a fixed local draft. No request has been made to the live xAI API from
-this repository yet. If you run it with a real key, please report the result in an issue.
+**Testing status.** Grok was verified as a queue participant through the Grok Bot app on 2026-12-07:
+it proposed a plan as `grok`, took, handed off and submitted a task as `grok-agent`, and the server refused
+its close, accept and evidence-less submit calls ([docs/grok-live-run.md](docs/grok-live-run.md)). The Grok
+buttons (Plan with Grok, weekly review) have been tested against a mock only: the tests replace the HTTP
+call, and `XAI_MOCK=1` produces a fixed local draft. They have not been tested against the live xAI API.
+If you run them with a real key, please report the result in an issue.
 
-Repository history contains no commits attributed to Grok. When Grok contributes, its commits will
-appear under its own name. See the issues labelled `good first agent task`.
+Commits made by Grok appear under the author name `Grok`; the first is the live-run fix above.
+See the issues labelled `good first agent task`.
 
 ## Development
 
